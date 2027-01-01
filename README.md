@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/nextjs--starter--fullstack--node-0a0a0a?style=for-the-badge&logo=next.js&logoColor=white">
-    <img alt="nextjs-starter-fullstack-node" src="https://img.shields.io/badge/nextjs--starter--fullstack--node-ffffff?style=for-the-badge&logo=next.js&logoColor=black">
+    <source media="(prefers-color-scheme: dark)" srcset="public/logo/logo-dark.svg">
+    <img alt="Humspace" src="public/logo/logo-light.svg" width="305">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MrSaikatS/nextjs-starter-fullstack-node/stargazers">
-    <img src="https://img.shields.io/github/stars/MrSaikatS/nextjs-starter-fullstack-node?style=for-the-badge&logo=github&color=gold" alt="GitHub Stars">
+  <a href="https://github.com/MrSaikatS/humspace/stargazers">
+    <img src="https://img.shields.io/github/stars/MrSaikatS/humspace?style=for-the-badge&logo=github&color=gold" alt="GitHub Stars">
   </a>
-  <a href="https://github.com/MrSaikatS/nextjs-starter-fullstack-node/issues">
-    <img src="https://img.shields.io/github/issues/MrSaikatS/nextjs-starter-fullstack-node?style=for-the-badge&logo=github" alt="GitHub Issues">
+  <a href="https://github.com/MrSaikatS/humspace/issues">
+    <img src="https://img.shields.io/github/issues/MrSaikatS/humspace?style=for-the-badge&logo=github" alt="GitHub Issues">
   </a>
-  <a href="https://github.com/MrSaikatS/nextjs-starter-fullstack-node/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/MrSaikatS/nextjs-starter-fullstack-node?style=for-the-badge&logo=github" alt="License">
+  <a href="https://github.com/MrSaikatS/humspace/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/MrSaikatS/humspace?style=for-the-badge&logo=github" alt="License">
   </a>
 </p>
 
@@ -21,7 +21,10 @@
   ⭐ If you find this project useful, consider giving it a star. It helps others discover it!
 </p>
 
-<p align="center">A blank canvas for fullstack Next.js apps. The database, forms, theming, and tooling are set up, and there is no example content to delete.</p>
+<p align="center">A private, single-user web application for uploading, organizing, and listening to your personal music collection.</p>
+
+> [!NOTE]
+> Humspace is in early development. Login, MP3 uploads, the song library, and the player are planned and do not work yet.
 
 ---
 
@@ -47,8 +50,8 @@
 ## 🚀 Getting Started
 
 ```bash
-git clone https://github.com/MrSaikatS/nextjs-starter-fullstack-node.git
-cd nextjs-starter-fullstack-node
+git clone https://github.com/MrSaikatS/humspace.git
+cd humspace
 bun install
 cp .env.example .env
 ```
@@ -188,7 +191,7 @@ prisma.config.ts    Prisma CLI settings
 4. 📝 Commit using [conventional commits](https://www.conventionalcommits.org/)
 5. 🚀 Open a Pull Request
 
-Check the [issues page](https://github.com/MrSaikatS/nextjs-starter-fullstack-node/issues) for bugs or feature requests.
+Check the [issues page](https://github.com/MrSaikatS/humspace/issues) for bugs or feature requests.
 
 ---
 
