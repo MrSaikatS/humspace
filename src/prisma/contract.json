@@ -1,38 +1,52 @@
 {
   "formatVersion": 1,
   "targetFamily": "sql",
-  "target": "sqlite",
-  "profileHash": "18f481f0f256e22f00c7ad49d5fc2e43859a46cbdcd532805eb8eb742ba9962d",
+  "target": "postgres",
+  "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
   "roots": {},
   "domain": {
     "namespaces": {
-      "unbound": {
+      "public": {
         "models": {}
       }
     }
   },
   "storage": {
     "namespaces": {
-      "unbound": {
+      "public": {
         "entries": {
           "table": {}
         },
-        "id": "unbound"
+        "id": "public",
+        "kind": "postgres-schema"
       }
     },
-    "storageHash": "e18f641821a143525753e504cec7a4a2f839527e8f37bfd0285810abafc21d9b"
+    "storageHash": "64d4b64f45a5eed5da75f456d92729b2412d5c23b7d6f01bafaa8bdb542016de"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
     "db.fullJoin",
+    "db.indexNullsOrder",
     "db.insertOnConflictSkip",
     "db.insertOnConflictTarget",
     "db.insertOnConflictWithoutTarget",
     "db.jsonAgg",
     "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
     "db.outerReferencesInDerivedTables",
     "db.returning",
-    "db.rightJoin"
+    "db.rightJoin",
+    "db.scalarList"
   ],
   "extensions": {},
   "meta": {},

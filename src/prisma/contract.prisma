@@ -1,8 +1,8 @@
 // use prisma-8
 
 capabilities {
-  +sqlite3_39
-  +sqliteDriver
+  +postgres18
+  +postgresDriver
 }
 
 // Add your models below. After every change, run:
