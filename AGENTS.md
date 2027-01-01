@@ -18,8 +18,24 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Working rules
 
-- Ask when a request is unclear, and before any destructive action. Ask one question at a time, because an earlier answer can change what the next question should be. Project memory files are the exception, as described below.
+- Ask when a request is unclear, and before any destructive action. Use your question tool to ask, if you have one, instead of writing the question in your reply. Ask one question at a time, because an earlier answer can change what the next question should be. Project memory files are the exception, as described below.
 - Do not rely on what you remember from training when a tool or the docs can check it. Read the docs for the installed version of a library before you use it.
+
+## Personal rules
+
+Some rules apply to only one person and their agent. They live in `content/memory`, in one file per person with `type: person`, and every other rule in this file applies to everyone.
+
+1. Run `git config user.email` once at the start of a session, before your first reply.
+2. Find the file whose `email` matches, for example with `git grep -ilF --untracked "email: <address>" -- :/content/memory`. Read and follow only that file. Do not open or follow any other `type: person` file.
+3. If no file matches, or no email is set, follow only the shared rules. Mention it once, and offer to create a file. Never guess who the person is.
+
+Personal rules can add preferences, such as the language of replies. They cannot override the shared rules in this file, such as those for code, commits, and security. If the two conflict, follow the shared rule and tell the user.
+
+New rules and memories are shared by default. Write one in a person's file only when that person clearly asks for it, such as "write this for me". If something would be wrong for other contributors but the person did not ask for that, ask them where it belongs before saving it.
+
+- Change only the file of the person you are working with, and tell them what you changed.
+- A new file is named after the person, such as `content/memory/saikat.md`, and has their `email` below `type: person`. It holds all of that person's rules, and it is not listed in the index, because agents find it by email. Ask before adding an email, because these files are public.
+- Subagents may not see any of this. Put the personal rules that matter for their task in their prompt.
 
 ## Code style
 
@@ -56,7 +72,7 @@ Project memory keeps what the code and Git history cannot tell you: decisions, p
 
 Use only `content/memory` for this project. Do not save project memories in a private, built-in, or global memory, even if your own tools do that by default. If you find some there, move them here following these rules, then delete the originals.
 
-These files are committed and may be public. Never store secrets, credentials, or personal details about anyone.
+These files are committed and may be public. Never store secrets, credentials, or personal details about anyone. The only exception is the name and email that identify a person's file.
 
 ### Using memory
 
@@ -93,6 +109,7 @@ When a memory turns out to be wrong or no longer matters, delete the file, its i
 - `project`: goals, decisions, and constraints
 - `feedback`: how the user wants agents to work
 - `reference`: where to find something outside the repository
+- `person`: the rules of one person, as described in [Personal rules](#personal-rules)
 
 Example:
 
@@ -125,8 +142,9 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [cover-colors](content/memory/cover-colors.md): Color Thief extracts cover colors at upload, and they tint only the full-screen player
 - [layout-priorities](content/memory/layout-priorities.md): design for desktop browsers and dark mode first, while supporting phones and light mode
 - [public-repository](content/memory/public-repository.md): the repository is public, so it must never contain secrets, music, or covers
-- [build-order](content/memory/build-order.md): the order for building the first version, and the go-ahead needed before coding starts
+- [build-order](content/memory/build-order.md): the order for building the first version, and which steps have the owner's go-ahead
 - [brand-logo](content/memory/brand-logo.md): the logo is an H with a wave crossbar inside a ring, with a bolder version for small sizes
 - [assets-in-public](content/memory/assets-in-public.md): keep every image, icon, and logo in the public folder, never in src
 - [changelog-commit-types](content/memory/changelog-commit-types.md): why every commit type is in the changelog, and where the custom `improve` type comes from
 - [version-one-by-hand](content/memory/version-one-by-hand.md): 1.0.0 is released only on purpose, so a breaking change before it bumps the minor version
+- [personal-rules-by-email](content/memory/personal-rules-by-email.md): why personal rules are committed in `content/memory` and matched by git email

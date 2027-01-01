@@ -1,12 +1,12 @@
 ---
 name: build-order
-description: The order for building the first version, and the go-ahead needed before coding starts
+description: The order for building the first version, and which steps have the owner's go-ahead
 type: project
 ---
 
 The first version is built in this order. Proposed to the owner on 2027-01-01:
 
-1. Move the template from SQLite to Neon Postgres. The README has the steps.
+1. Move the template from SQLite to Neon Postgres.
 2. Add login, then make the first deploy to Render.
 3. Add uploads, with tags, thumbnails, and cover colors.
 4. Add the song list, search, sort, filters, artist page, editing, and deleting.
@@ -15,4 +15,4 @@ The first version is built in this order. Proposed to the owner on 2027-01-01:
 
 **Why:** Login depends on the newest and least proven package, described in [[better-auth-with-prisma-8]], so a problem there should show up before other work depends on it.
 
-**How to apply:** The owner asked that no app code change until they say to start. As of 2027-01-02 they had not said so, and no app code had been written. Check the Git history for progress since then. Ask for the Neon connection string through a private input, never in chat. See [[product-scope]] for what each step covers.
+**How to apply:** The owner asked that no app code change until they say to start. On 2027-01-02 they gave the go-ahead for step 1 only, so ask before starting step 2. Check the Git history for progress since then. Ask for secrets through a private input, never in chat. See [[product-scope]] for what each step covers.
