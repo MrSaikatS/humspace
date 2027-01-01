@@ -91,3 +91,16 @@ Dates are stored and compared in UTC. Decided on 2026-01-15.
 Keep this section last in the file. Format: `- [name](content/memory/name.md): what it tells you`
 
 - [form-pattern](content/memory/form-pattern.md): how to build forms with Zod schemas, React Hook Form, and the shadcn Field components
+- [product-scope](content/memory/product-scope.md): what Humspace is, and what the first version includes and leaves out
+- [song-grouping](content/memory/song-grouping.md): why songs are grouped only by artist and by Remix, Cover, or Mashup
+- [neon-transfer-limit](content/memory/neon-transfer-limit.md): Neon's free plan allows 5 GB of transfer a month, and passing it takes the whole app down
+- [audio-delivery](content/memory/audio-delivery.md): audio goes directly between the browser and a private Neon bucket through presigned URLs
+- [render-free-hosting](content/memory/render-free-hosting.md): the app runs as one free Render web service that sleeps and loses its disk
+- [better-auth-with-prisma-8](content/memory/better-auth-with-prisma-8.md): use Prisma's own Better Auth adapter and keep Better Auth below 1.8
+- [accent-color](content/memory/accent-color.md): the accent is gold, set through the primary token and used only on a few player elements
+- [cover-colors](content/memory/cover-colors.md): Color Thief extracts cover colors at upload, and they tint only the full-screen player
+- [layout-priorities](content/memory/layout-priorities.md): design for desktop browsers and dark mode first, while supporting phones and light mode
+- [public-repository](content/memory/public-repository.md): the repository is public, so it must never contain secrets, music, or covers
+- [build-order](content/memory/build-order.md): the order for building the first version, and the go-ahead needed before coding starts
+- [brand-logo](content/memory/brand-logo.md): the logo is an H with a wave crossbar inside a ring, with a bolder version for small sizes
+- [assets-in-public](content/memory/assets-in-public.md): keep every image, icon, and logo in the public folder, never in src
