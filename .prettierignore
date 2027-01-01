@@ -1,6 +1,9 @@
 # Written by `next dev`
 AGENTS.md
 
+# Written by release-it
+CHANGELOG.md
+
 # Written by Prisma
 migrations
 src/prisma/contract.json

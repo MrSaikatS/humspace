@@ -190,10 +190,36 @@ In your queries, models move under the schema name: `db.orm.Note` becomes `db.or
 | `start`          | Run the production build                                   |
 | `check`          | Run `typecheck`, `lint`, and `format:check`                |
 | `format`         | Format all files with Prettier                             |
+| `release`        | Bump the version, update the changelog, tag, and publish   |
 | `contract:emit`  | Regenerate the types after changing the contract           |
 | `migration:plan` | Write a migration for the change, named with `--name`      |
 | `migrate`        | Apply pending migrations to the database in `DATABASE_URL` |
 | `studio`         | Browse and edit your data at the URL it prints             |
+
+## 📦 Releases
+
+[release-it](https://github.com/release-it/release-it) makes releases from the `main` branch. It needs Node.js 24.15 or newer on the 24 line, or 26 and newer.
+
+```bash
+git switch main
+git pull
+bun run release --dry-run
+bun run release
+```
+
+It runs `check`, picks the next version from the [conventional commits](https://www.conventionalcommits.org/) since the last release, and updates `package.json` and `CHANGELOG.md`. Then it asks before it commits, tags, pushes, and creates the GitHub release. Nothing is published to npm.
+
+| Commit                                                                                          | Version change                            |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `feat`                                                                                          | `0.1.0` to `0.2.0`                        |
+| `improve`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `style`, `chore`, `revert` | `0.1.0` to `0.1.1`                        |
+| Any type with `!`, or a `BREAKING CHANGE` footer                                                | `0.1.0` to `0.2.0`, or `1.1.0` to `2.0.0` |
+
+Every type in this table gets its own section in the changelog. Only the release commit itself is left out. A commit with any other type is not listed, so add new types to `.release-it.ts` first.
+
+Version `1.0.0` is never released by accident. Run `bun run release major` when it is time.
+
+Without a `GITHUB_TOKEN` environment variable, the GitHub release form opens in the browser with everything filled in. Afterwards, merge `main` back into `development` so that both have the new version.
 
 ## 📁 Project Structure
 

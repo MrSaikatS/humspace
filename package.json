@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "bun run typecheck && bun run lint && bun run format:check",
+    "release": "release-it",
     "contract:emit": "prisma contract emit",
     "migration:plan": "prisma migration plan",
     "migrate": "prisma db migrate",
@@ -40,6 +41,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@release-it/conventional-changelog": "^12.0.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -51,6 +53,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "~8.0.1",
+    "release-it": "^21.3.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

@@ -26,6 +26,30 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Write every function as an arrow function, such as `const add = () => {}`. Never use `function` declarations. The generated files in `src/components/shadcnui` keep their own style.
 - Never use em dashes in prose, comments, or docs. Use periods or commas instead. Do not replace them with en dashes, hyphens, or parentheses.
 
+## Commits
+
+Write every commit message as `type: subject` or `type(scope): subject`, using only a type from this table. A commit with any other type, or with none, is missing from the changelog.
+
+| Type       | Use it for                                                                     |
+| ---------- | ------------------------------------------------------------------------------ |
+| `feat`     | Something that did not exist before, such as a new page, action, or rule       |
+| `improve`  | Making a screen, flow, or rule that already works better, including a redesign |
+| `fix`      | Wrong or broken behavior, including security problems                          |
+| `perf`     | Making something faster or lighter                                             |
+| `refactor` | Reorganizing code without changing what it does                                |
+| `docs`     | Documentation only                                                             |
+| `test`     | Tests only                                                                     |
+| `build`    | Dependencies and build configuration                                           |
+| `ci`       | Automation, such as GitHub Actions                                             |
+| `style`    | Code formatting only, never UI design                                          |
+| `chore`    | Other upkeep, such as tooling, agent rules, and project memory                 |
+| `revert`   | Undoing an earlier commit                                                      |
+
+- When a commit fits more than one type, use the one that describes its main change.
+- Mark a breaking change with `!`, such as `feat!: subject`.
+- Only release-it writes `chore(release)` commits.
+- The same types are set in `.release-it.ts`. Change both together.
+
 ## Project memory
 
 Project memory keeps what the code and Git history cannot tell you: decisions, preferences, corrections, and the reasons behind them. It lives in `content/memory`, one fact per file, and the index is at the end of this file. These rules apply to every agent.
@@ -104,3 +128,5 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [build-order](content/memory/build-order.md): the order for building the first version, and the go-ahead needed before coding starts
 - [brand-logo](content/memory/brand-logo.md): the logo is an H with a wave crossbar inside a ring, with a bolder version for small sizes
 - [assets-in-public](content/memory/assets-in-public.md): keep every image, icon, and logo in the public folder, never in src
+- [changelog-commit-types](content/memory/changelog-commit-types.md): why every commit type is in the changelog, and where the custom `improve` type comes from
+- [version-one-by-hand](content/memory/version-one-by-hand.md): 1.0.0 is released only on purpose, so a breaking change before it bumps the minor version
