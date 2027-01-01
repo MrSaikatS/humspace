@@ -1,6 +1,6 @@
 {
-  "name": "nextjs-starter-fullstack-node",
-  "version": "3.0.0",
+  "name": "humspace",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -60,6 +60,7 @@
     "unrs-resolver"
   ],
   "trustedDependencies": [
+    "esbuild",
     "sharp",
     "unrs-resolver"
   ],
@@ -69,5 +70,5 @@
   },
   "author": "Saikat Sardar",
   "license": "MIT",
-  "homepage": "https://github.com/MrSaikatS/nextjs-starter-fullstack-node#readme"
+  "homepage": "https://github.com/MrSaikatS/humspace#readme"
 }
