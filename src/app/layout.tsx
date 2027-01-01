@@ -8,10 +8,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Next.js Starter Fullstack",
-    template: "%s | Next.js Starter Fullstack",
+    default: "Humspace",
+    template: "%s | Humspace",
   },
-  description: "Production-ready fullstack Next.js starter template",
+  description:
+    "A private, single-user web application for uploading, organizing, and listening to your personal music collection.",
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
