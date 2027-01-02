@@ -1,9 +1,13 @@
 import { buttonVariants } from "@/components/shadcnui/button";
 import ToastButton from "@/components/ToastButton";
+import { verifySession } from "@/lib/session";
+import { Suspense } from "react";
 
-const Home = () => {
+const HomeContent = async () => {
+  await verifySession();
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+    <>
       <h1 className="font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
         Next.js Starter Fullstack
       </h1>
@@ -25,6 +29,16 @@ const Home = () => {
         </a>
         <ToastButton />
       </div>
+    </>
+  );
+};
+
+const Home = () => {
+  return (
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+      <Suspense fallback={null}>
+        <HomeContent />
+      </Suspense>
     </main>
   );
 };

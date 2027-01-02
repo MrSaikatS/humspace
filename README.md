@@ -24,7 +24,7 @@
 <p align="center">A private, single-user web application for uploading, organizing, and listening to your personal music collection.</p>
 
 > [!NOTE]
-> Humspace is in early development. Login, MP3 uploads, the song library, and the player are planned and do not work yet.
+> Humspace is in early development. Login works. MP3 uploads, the song library, and the player are planned and do not work yet.
 
 ---
 
@@ -34,6 +34,7 @@
 | ------------------------- | ----------------------------------------------------------------------- |
 | **Next.js 16**            | App Router, React 19, Cache Components, React Compiler                  |
 | **Prisma 8 + PostgreSQL** | Typed queries and migrations, on Neon Postgres 18                       |
+| **Better Auth**           | Email and password login for one account, with sign-up closed           |
 | **Tailwind CSS 4**        | With shadcn/ui components built on Base UI                              |
 | **React Hook Form + Zod** | Installed together with the shadcn field components                     |
 | **Theming**               | Light and dark mode that follows the system setting, with a toggle      |
@@ -56,15 +57,17 @@ bun install
 cp .env.example .env
 ```
 
-Fill in both connection strings in `.env`. The app uses the pooled one, and the Prisma CLI uses the direct one. Then start the app:
+Fill in both connection strings in `.env`. The app uses the pooled one, and the Prisma CLI uses the direct one. Put a random value in `BETTER_AUTH_SECRET`, which you can create with `openssl rand -base64 32`. Then create the tables and your account, and start the app:
 
 ```bash
+bun run migrate
+bun run seed
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). There are no tables yet, so there is nothing to migrate until you add your first model.
+Open [http://localhost:3000](http://localhost:3000) and log in. `seed` asks for an email and a password. If you forget the password, run `bun run seed` again to set a new one. This also logs out every device.
 
-## 🗄️ Add Your First Model
+## 🗄️ Add a Model
 
 1. Add a model to the end of `src/prisma/contract.prisma`:
 
@@ -120,6 +123,8 @@ Open [http://localhost:3000](http://localhost:3000). There are no tables yet, so
    export default NotesPage;
    ```
 
+Call `await verifySession()` from `@/lib/session` first in every page, query, and Server Action that needs a login. The redirect in `src/proxy.ts` only looks for a cookie and does not check it.
+
 Do not leave out `await connection()`. It tells Next.js to run the query on every request. Without it, Next.js may run the query during the build and save the result in the page, so visitors would keep seeing old data.
 
 Repeat step 2 after every change to the contract. Commit the `migrations` folder and the generated `contract.json` and `contract.d.ts` files.
@@ -132,18 +137,19 @@ Repeat step 2 after every change to the contract. Commit the `migrations` folder
 
 ## ⚙️ Scripts
 
-| Script           | What it does                                               |
-| ---------------- | ---------------------------------------------------------- |
-| `dev`            | Start the development server                               |
-| `build`          | Build for production. Needs `DATABASE_URL`, not a database |
-| `start`          | Run the production build                                   |
-| `check`          | Run `typecheck`, `lint`, and `format:check`                |
-| `format`         | Format all files with Prettier                             |
-| `release`        | Bump the version, update the changelog, tag, and publish   |
-| `contract:emit`  | Regenerate the types after changing the contract           |
-| `migration:plan` | Write a migration for the change, named with `--name`      |
-| `migrate`        | Apply pending migrations through `DATABASE_URL_UNPOOLED`   |
-| `studio`         | Browse and edit your data at the URL it prints             |
+| Script           | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `dev`            | Start the development server                              |
+| `build`          | Build for production. Needs the variables, not a database |
+| `start`          | Run the production build                                  |
+| `check`          | Run `typecheck`, `lint`, and `format:check`               |
+| `format`         | Format all files with Prettier                            |
+| `release`        | Bump the version, update the changelog, tag, and publish  |
+| `contract:emit`  | Regenerate the types after changing the contract          |
+| `migration:plan` | Write a migration for the change, named with `--name`     |
+| `migrate`        | Apply pending migrations through `DATABASE_URL_UNPOOLED`  |
+| `seed`           | Create the account, or set a new password for it          |
+| `studio`         | Browse and edit your data at the URL it prints            |
 
 ## 📦 Releases
 
@@ -176,8 +182,9 @@ Without a `GITHUB_TOKEN` environment variable, the GitHub release form opens in 
 content/memory/     Notes that coding agents share, indexed in AGENTS.md
 src/app/            Pages and layouts
 src/components/     Header, theme provider, and shadcn/ui components
-src/lib/            Fonts, utilities, and environment variable schemas
-src/prisma/         Data contract, generated types, and database client
+migrations/         Database migrations, written by Prisma
+src/lib/            Login, fonts, utilities, and environment variable schemas
+src/prisma/         Data contract, generated types, database client, and seed script
 prisma.config.ts    Prisma CLI settings
 ```
 

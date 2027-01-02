@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LoginLink from "./LoginLink";
+import LogoutButton from "./LogoutButton";
 import ThemeToggleButton from "./ThemeToggleButton";
 
 const Header = () => {
@@ -15,7 +15,7 @@ const Header = () => {
         <nav className="flex items-center gap-4">
           <Link href="/">Home</Link>
           <ThemeToggleButton />
-          <LoginLink />
+          <LogoutButton />
         </nav>
       </div>
     </header>

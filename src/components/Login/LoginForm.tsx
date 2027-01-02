@@ -4,7 +4,8 @@ import HummingLogo from "@/components/Login/HummingLogo";
 import { Button } from "@/components/shadcnui/button";
 import { Field, FieldError, FieldLabel } from "@/components/shadcnui/field";
 import { Input } from "@/components/shadcnui/input";
-import { loginSchema } from "@/lib/zodSchema";
+import { authClient } from "@/lib/authClient";
+import { loginSchema, type LoginValues } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CircleAlertIcon,
@@ -12,10 +13,19 @@ import {
   EyeOffIcon,
   Loader2Icon,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+const getErrorMessage = (status: number) => {
+  if (status === 401) return "The email or password is wrong.";
+  if (status === 429) return "Too many tries. Wait a few seconds.";
+
+  return "Could not log in. Try again.";
+};
+
 const LoginForm = () => {
+  const router = useRouter();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const {
     handleSubmit,
@@ -28,9 +38,25 @@ const LoginForm = () => {
     mode: "all",
   });
 
-  // TODO: Log in with Better Auth once it is set up.
-  const onSubmit = async () => {
-    setError("root", { message: "Login is not set up yet." });
+  // This calls the API route instead of a Server Action, because Better Auth
+  // limits repeated tries only for requests that come from the browser.
+  const onSubmit = async (values: LoginValues) => {
+    try {
+      const { error } = await authClient.signIn.email(values);
+
+      if (error) {
+        setError("root", { message: getErrorMessage(error.status) });
+        return;
+      }
+    } catch {
+      setError("root", {
+        message: "Could not reach Humspace. Check your connection.",
+      });
+      return;
+    }
+
+    router.replace("/");
+    router.refresh();
   };
 
   return (
