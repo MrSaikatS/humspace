@@ -12,6 +12,6 @@ Humspace needs a full design system before more screens are built, not only a co
 
 1. **Colors:** settled. See [[theme-colors]].
 2. **Fonts:** Nunito Sans for text and Noto Sans for headings are in the code, but there is no rule for sizes yet.
-3. **Spacing, corners, and surfaces:** not settled. The agent suggested keeping the current `--radius`. Surfaces means when to use the page, a card, a popup, or glass. The only glass discussed so far is in [[header-glass]].
+3. **Spacing, corners, and surfaces:** not settled. The agent suggested keeping the current `--radius`. Surfaces means when to use the page, a card, a popup, or glass. The login card is glass, as described in [[login-page-design]], and glass is planned for the Header in [[header-glass]].
 4. **Components:** how buttons, inputs, song rows, the player, and admin tables look in each state. Not settled.
 5. **Animation:** see [[animation-feel]].

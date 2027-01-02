@@ -114,7 +114,7 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [better-auth-with-prisma-8](content/memory/better-auth-with-prisma-8.md): use Prisma's own Better Auth adapter and keep Better Auth below 1.8
 - [theme-colors](content/memory/theme-colors.md): gold is the primary color, the whole theme is built from it, and how the shadcn tokens use it
 - [cover-colors](content/memory/cover-colors.md): Color Thief extracts cover colors at upload, and they tint only the full-screen player
-- [layout-priorities](content/memory/layout-priorities.md): design for desktop browsers and dark mode first, while supporting phones and light mode
+- [layout-priorities](content/memory/layout-priorities.md): design for desktop browsers first while supporting phones, and give dark and light mode equal care
 - [public-repository](content/memory/public-repository.md): the repository is public, so it must never contain secrets, music, or covers
 - [build-order](content/memory/build-order.md): the order for building the first version, and which steps have the owner's go-ahead
 - [brand-logo](content/memory/brand-logo.md): the logo is an H with a wave crossbar inside a ring, with a bolder version for small sizes
@@ -123,7 +123,7 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [version-one-by-hand](content/memory/version-one-by-hand.md): 1.0.0 is released only on purpose, so a breaking change before it bumps the minor version
 - [personal-rules-by-email](content/memory/personal-rules-by-email.md): why personal rules are committed in `content/memory` and matched by git email
 - [writing-memories](content/memory/writing-memories.md): the steps and file format for adding, changing, or deleting a memory or a person's file
-- [login-page-design](content/memory/login-page-design.md): the login page uses the "Waves" design, how its form behaves, and why there is no sign-up link or password reset link
+- [login-page-design](content/memory/login-page-design.md): the login page uses the "Waves" design with a glass card, how its form behaves, and why there is no sign-up link or password reset link
 - [no-route-groups](content/memory/no-route-groups.md): do not use Next.js route groups, put routes directly in `src/app`
 - [animation-feel](content/memory/animation-feel.md): the owner wants an app-wide animation feel, with the style and the Motion library still undecided
 - [design-previews-in-app](content/memory/design-previews-in-app.md): build design previews of any page as a `preview` route under that page's route, never as a separate HTML file
