@@ -117,6 +117,19 @@
   --sidebar-ring: #ffb638;
 }
 
+/* Glass for things that float above other content, such as the Header. It hides
+   the text that passes behind it. White glass cannot be seen on a white page, so
+   light mode has a trace of gold and a deeper shadow instead. */
+@utility glass {
+  @apply border border-white bg-background/60 shadow-[0_16px_32px_-12px_rgb(80_50_0/0.22)] ring-1 ring-primary/14 backdrop-blur-lg backdrop-saturate-200 dark:border-white/15 dark:bg-card/40 dark:ring-0 dark:shadow-black/40 dark:backdrop-brightness-175;
+}
+
+/* Glass for cards on the page. Only the background is behind them, so the lines
+   may show through. */
+@utility glass-soft {
+  @apply border border-white bg-primary/3 shadow-[0_24px_48px_-12px_rgb(80_50_0/0.22)] ring-1 inset-shadow-[0_1px_0_rgb(255_255_255/0.9)] ring-primary/14 backdrop-blur-[2px] backdrop-saturate-200 dark:border-foreground/10 dark:bg-card/35 dark:shadow-xl dark:ring-0 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)] dark:shadow-black/30 dark:backdrop-brightness-175 dark:backdrop-saturate-100;
+}
+
 /* The text sizes of the app, one for each kind of text. Those with a clamp grow
    from a phone of 360 pixels to a desktop of 1280. They are not named `text-*`,
    because `cn` would take them for colors and drop them. */

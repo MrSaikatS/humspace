@@ -1,6 +1,7 @@
 import { getOptionalSession } from "@/lib/session";
 import Link from "next/link";
 import { Suspense } from "react";
+import HeaderGlass from "./HeaderGlass";
 import LogoutButton from "./LogoutButton";
 import ThemeToggleButton from "./ThemeToggleButton";
 
@@ -11,8 +12,9 @@ const Account = async () =>
 
 const Header = () => {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/60 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 max-[360px]:px-4">
+    <header className="sticky top-0 z-40 mx-auto w-full max-w-7xl px-3 pt-3 max-[360px]:px-1.5">
+      <div className="relative flex h-14 items-center justify-between px-3 max-[360px]:px-2.5">
+        <HeaderGlass />
         {/* This is the link to the home page, so there is no separate one. */}
         <Link
           href="/"

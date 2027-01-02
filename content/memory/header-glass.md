@@ -1,14 +1,11 @@
 ---
 name: header-glass
-description: The Header should be fully see-through at the top of a page and turn into glass on scroll
+description: The Header is fully see-through at the top of a page and turns into a floating glass card on scroll
 type: project
 ---
 
-The Header should let the app background show through it and look like glass. The owner asked for this on 2027-01-02. The agent proposed how, and the owner agreed to it as the direction. It is not built, and the owner has not seen a preview yet.
+At the top of a page, the Header has no blur and no tint, so the gold light and the wave lines run straight through it. After scrolling, a glass card with round corners fades in behind it. The owner asked for a glass Header on 2027-01-02, and chose this design, called "Floating", over two bars across the full width on 2027-01-03.
 
-- **At the top of a page:** no blur and no tint, so the gold light and the wave lines run straight through the Header.
-- **After scrolling:** it changes smoothly to glass, with blur, a light tint, slightly stronger colors, and a thin bright edge in place of the bottom border.
+**Why:** It matches the login card, and it looks like glass in light mode too. The earlier Header had a blur and a tint at all times and looked like a plain black bar, because the lines of [[app-background]] are so faint that even a small blur hides them. The glass is stronger than on the login card, because song titles pass behind it and would mix with the text of the Header.
 
-**Why:** On 2027-01-02 the Header already had `bg-background/60` and `backdrop-blur-md`, but it looked like a plain black bar. The lines of [[app-background]] are so thin and faint that even a small blur hides them, so a lighter tint alone would bring back only the gold light. Removing the blur everywhere would let song titles mix with the Header text while scrolling.
-
-**How to apply:** Ask before building it. The agent offered to show the current and the new Header side by side first, in dark and light mode, as described in [[design-previews-in-app]]. Check it on the login page too, because that page draws its own lines. See [[login-page-design]].
+**How to apply:** The Header takes 12 pixels more height than a bar would. A page that draws its own background has to reach up behind the Header, or its lines stop below it, as the login page does. Keep separate values for dark and light mode, as described in [[layout-priorities]]. See [[login-page-design]].

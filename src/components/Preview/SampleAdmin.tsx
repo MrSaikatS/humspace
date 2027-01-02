@@ -84,8 +84,8 @@ const EditSong = ({ song, onSave, onCancel }: EditSongProps) => {
     <form
       onSubmit={handleSubmit(onSave)}
       noValidate
-      className="rounded-xl border bg-card p-5 text-card-foreground">
-      <h2 className="mb-4 font-heading text-lg font-semibold">Edit song</h2>
+      className="rounded-2xl glass-soft p-5 text-card-foreground">
+      <h2 className="mb-4 type-section">Edit song</h2>
 
       <FieldGroup>
         <Controller
@@ -166,9 +166,7 @@ const SampleAdmin = () => {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-6 py-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
-          Admin
-        </h1>
+        <h1 className="type-title">Admin</h1>
         <Button
           size="lg"
           onClick={() =>
@@ -186,19 +184,17 @@ const SampleAdmin = () => {
         {stats.map(({ name, value }) => (
           <div
             key={name}
-            className="rounded-xl border bg-card p-5 text-card-foreground">
-            <dt className="text-sm text-muted-foreground">{name}</dt>
-            <dd className="font-heading text-3xl font-semibold tabular-nums">
-              {value}
-            </dd>
+            className="rounded-2xl glass-soft p-5 text-card-foreground">
+            <dt className="type-small text-muted-foreground">{name}</dt>
+            <dd className="type-title tabular-nums">{value}</dd>
           </div>
         ))}
-        <div className="rounded-xl border bg-card p-5 text-card-foreground sm:col-span-2">
-          <dt className="text-sm text-muted-foreground">Storage</dt>
+        <div className="rounded-2xl glass-soft p-5 text-card-foreground sm:col-span-2">
+          <dt className="type-small text-muted-foreground">Storage</dt>
           <dd>
-            <p className="font-heading text-3xl font-semibold tabular-nums">
+            <p className="type-title tabular-nums">
               1.2 GB{" "}
-              <span className="font-sans text-sm font-normal text-muted-foreground">
+              <span className="font-sans type-small font-normal text-muted-foreground">
                 of 5 GB
               </span>
             </p>
@@ -210,8 +206,8 @@ const SampleAdmin = () => {
       </dl>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
-        <div className="overflow-x-auto rounded-xl border bg-card text-card-foreground">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl glass-soft text-card-foreground">
+          <table className="w-full text-left type-small">
             <thead className="border-b text-muted-foreground">
               <tr>
                 <th className="px-4 py-3 font-medium">Title</th>

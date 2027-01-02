@@ -134,10 +134,12 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [no-designer](content/memory/no-designer.md): the project has no UI/UX designer, so the agent proposes the design
 - [release-on-merge](content/memory/release-on-merge.md): why a release comes from merging a pull request, and why it runs no checks
 - [admin-routes](content/memory/admin-routes.md): the app is managed under a protected `/admin` route with more routes inside it, and it needs no role system
-- [header-glass](content/memory/header-glass.md): the Header should be fully see-through at the top of a page and turn into glass on scroll
+- [header-glass](content/memory/header-glass.md): the Header is fully see-through at the top of a page and turns into a floating glass card on scroll
 - [design-system](content/memory/design-system.md): a design system comes before any new screen, which parts it has, and the order to settle them
 - [light-checks](content/memory/light-checks.md): run only the checks that a change needs, and no production build or full check for small changes or before a commit
 - [button-icons](content/memory/button-icons.md): every button has a Lucide icon that fits what it does, and how to place it
 - [button-sizes](content/memory/button-sizes.md): every button gets its height, padding, and corners from the sizes in `button.tsx`, never from classes of its own
 - [text-sizes](content/memory/text-sizes.md): the seven text sizes, what each one is for, and why they are not named `text-*`
+- [surfaces](content/memory/surfaces.md): cards, menus, the Header, and the player are all glass, and which of the two glass classes to use
+- [spacing-and-corners](content/memory/spacing-and-corners.md): the corner radius and the spacing to use on every page
 - [player-plan](content/memory/player-plan.md): the player is planned with a plain audio element and no player library, and which parts of that plan the owner has confirmed

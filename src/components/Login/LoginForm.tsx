@@ -19,12 +19,6 @@ import { Controller, useForm } from "react-hook-form";
 const inputClass =
   "h-12 bg-(--field) px-3.5 dark:bg-(--field) [--field:var(--background)] md:[--field:var(--card)] dark:[--field:color-mix(in_srgb,white_4.5%,var(--background))] md:dark:[--field:var(--background)] autofill:border-foreground/40 autofill:caret-foreground autofill:inset-shadow-[0_0_0_100vmax_var(--field)] autofill:[-webkit-text-fill-color:var(--foreground)]";
 
-// A glass card that lets the lines show through. White glass cannot be seen on a
-// white page, so light mode has a trace of gold and a deeper shadow instead.
-// Phones have no room to spare for a card.
-const cardClass =
-  "md:rounded-2xl md:border md:border-white md:bg-primary/3 md:p-8 md:shadow-[0_24px_48px_-12px_rgb(80_50_0/0.22)] md:ring-1 md:ring-primary/14 md:inset-shadow-[0_1px_0_rgb(255_255_255/0.9)] md:backdrop-blur-[2px] md:backdrop-saturate-200 lg:p-10 md:dark:border-foreground/10 md:dark:bg-card/35 md:dark:shadow-xl md:dark:shadow-black/30 md:dark:ring-0 md:dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)] md:dark:backdrop-brightness-175 md:dark:backdrop-saturate-100";
-
 const LoginForm = () => {
   const router = useRouter();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -106,13 +100,9 @@ const LoginForm = () => {
           method="post"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className={cn(
-            "mx-auto w-full max-w-108 px-6 pt-6 pb-24 md:my-auto md:max-w-116",
-            cardClass,
-          )}>
-          <h1 className="mb-7 type-title">
-            Log in to Humspace
-          </h1>
+          // Phones have no room to spare for a card.
+          className="mx-auto w-full max-w-108 px-6 pt-6 pb-24 md:my-auto md:max-w-116 md:rounded-2xl md:glass-soft md:p-8 lg:p-10">
+          <h1 className="mb-7 type-title">Log in to Humspace</h1>
 
           <Controller
             name="email"

@@ -73,7 +73,7 @@ const SampleSongs = () => {
             <li
               key={name}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground",
+                "flex items-center gap-3 rounded-lg px-3 py-2 type-small text-muted-foreground",
                 name === "Songs" &&
                   "bg-foreground/8 font-semibold text-foreground",
               )}>
@@ -84,9 +84,7 @@ const SampleSongs = () => {
         </ul>
 
         <div className="min-w-0 flex-1">
-          <h1 className="font-heading text-3xl font-semibold tracking-tight">
-            Songs
-          </h1>
+          <h1 className="type-title">Songs</h1>
 
           <div className="mt-5 mb-4 flex flex-wrap items-center gap-2">
             <Input
@@ -98,7 +96,7 @@ const SampleSongs = () => {
               <span
                 key={name}
                 className={cn(
-                  "rounded-full border px-3 py-1 text-sm text-muted-foreground",
+                  "rounded-full border px-3 py-1 type-small text-muted-foreground",
                   name === "All" && "border-current font-semibold text-primary",
                 )}>
                 {name}
@@ -120,11 +118,11 @@ const SampleSongs = () => {
                     )}>
                     {song.title}
                   </p>
-                  <p className="truncate text-sm text-muted-foreground">
+                  <p className="truncate type-small text-muted-foreground">
                     {song.artist}
                   </p>
                 </div>
-                <span className="text-sm text-muted-foreground tabular-nums">
+                <span className="type-small text-muted-foreground tabular-nums">
                   {song.length}
                 </span>
               </li>
@@ -135,15 +133,22 @@ const SampleSongs = () => {
 
       <section
         aria-label="Sample player"
-        className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/60 backdrop-blur-md">
-        <div className="h-0.5 bg-foreground/10">
-          <div className="h-full w-2/5 bg-primary" />
-        </div>
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
+        className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-7xl px-3 pb-3">
+        {/* Hides the songs that would show in the gap below the glass. */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-10 bg-linear-to-t from-background from-30% to-transparent"
+        />
+        <div className="relative flex items-center gap-4 overflow-clip rounded-2xl glass p-3">
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-0.5 bg-foreground/10">
+            <div className="h-full w-2/5 bg-primary" />
+          </div>
           <Cover />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{CURRENT.title}</p>
-            <p className="truncate text-sm text-muted-foreground">
+            <p className="truncate type-small text-muted-foreground">
               {CURRENT.artist}
             </p>
           </div>

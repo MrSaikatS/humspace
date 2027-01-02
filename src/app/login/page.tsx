@@ -16,7 +16,8 @@ const RedirectWhenLoggedIn = async () => {
 
 const LoginPage = () => {
   return (
-    <main className="isolate flex flex-1 flex-col overflow-clip md:flex-row">
+    // Reaches up behind the Header, so that the lines do not stop below it.
+    <main className="isolate -mt-17 flex flex-1 flex-col overflow-clip pt-17 md:flex-row">
       <Suspense fallback={null}>
         <RedirectWhenLoggedIn />
       </Suspense>
