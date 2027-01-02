@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "bun run typecheck && bun run lint && bun run format:check",
-    "release": "release-it",
+    "release": "release-it --ci",
     "contract:emit": "prisma contract emit",
     "migration:plan": "prisma migration plan",
     "migrate": "prisma db migrate",
