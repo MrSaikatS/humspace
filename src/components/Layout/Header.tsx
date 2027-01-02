@@ -1,11 +1,11 @@
-import { getSession } from "@/lib/session";
+import { getOptionalSession } from "@/lib/session";
 import Link from "next/link";
 import { Suspense } from "react";
 import AccountButton from "./AccountButton";
 import ThemeToggleButton from "./ThemeToggleButton";
 
 const Account = async () => {
-  const session = await getSession();
+  const session = await getOptionalSession();
 
   return <AccountButton isLoggedIn={session !== null} />;
 };

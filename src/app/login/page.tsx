@@ -1,5 +1,5 @@
 import LoginForm from "@/components/Login/LoginForm";
-import { getSession } from "@/lib/session";
+import { getOptionalSession } from "@/lib/session";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const RedirectWhenLoggedIn = async () => {
-  if (await getSession()) redirect("/");
+  if (await getOptionalSession()) redirect("/");
 
   return null;
 };
