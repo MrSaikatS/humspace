@@ -114,5 +114,7 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [version-one-by-hand](content/memory/version-one-by-hand.md): 1.0.0 is released only on purpose, so a breaking change before it bumps the minor version
 - [personal-rules-by-email](content/memory/personal-rules-by-email.md): why personal rules are committed in `content/memory` and matched by git email
 - [writing-memories](content/memory/writing-memories.md): the steps and file format for adding, changing, or deleting a memory or a person's file
-- [login-page-design](content/memory/login-page-design.md): the approved login page design, and why it has no gold button, sign-up link, or password reset link
+- [login-page-design](content/memory/login-page-design.md): the current login page design, the redesign in progress, and why there is no gold button, sign-up link, or password reset link
 - [no-route-groups](content/memory/no-route-groups.md): do not use Next.js route groups, put routes directly in `src/app`
+- [animation-feel](content/memory/animation-feel.md): the owner wants an app-wide animation feel, with the style and the Motion library still undecided
+- [design-previews-in-app](content/memory/design-previews-in-app.md): build design previews of any page as a `preview` route under that page's route, never as a separate HTML file
