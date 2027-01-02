@@ -118,3 +118,4 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [no-route-groups](content/memory/no-route-groups.md): do not use Next.js route groups, put routes directly in `src/app`
 - [animation-feel](content/memory/animation-feel.md): the owner wants an app-wide animation feel, with the style and the Motion library still undecided
 - [design-previews-in-app](content/memory/design-previews-in-app.md): build design previews of any page as a `preview` route under that page's route, never as a separate HTML file
+- [login-account](content/memory/login-account.md): the only account is created, and its password reset, with `bun run seed`, and what to check about login tries on Render
