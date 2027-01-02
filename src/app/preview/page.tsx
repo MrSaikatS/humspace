@@ -1,17 +1,17 @@
-import SampleSongs from "@/components/Preview/SampleSongs";
+import ThemePreview from "@/components/Preview/ThemePreview";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Song list preview",
+  title: "Theme preview",
 };
 
-// Shows an idea for the song list and the player during development. It is not
+// Shows the proposed gold theme on sample screens during development. It is not
 // part of the app.
-const SongListPreviewPage = () => {
+const ThemePreviewPage = () => {
   if (process.env.NODE_ENV === "production") notFound();
 
-  return <SampleSongs />;
+  return <ThemePreview />;
 };
 
-export default SongListPreviewPage;
+export default ThemePreviewPage;
