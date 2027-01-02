@@ -144,7 +144,7 @@ Repeat step 2 after every change to the contract. Commit the `migrations` folder
 | `start`          | Run the production build                                  |
 | `check`          | Run `typecheck`, `lint`, and `format:check`               |
 | `format`         | Format all files with Prettier                            |
-| `release`        | Write the next version and its changelog, then push       |
+| `release`        | Make a release. Only the release workflow runs this       |
 | `contract:emit`  | Regenerate the types after changing the contract          |
 | `migration:plan` | Write a migration for the change, named with `--name`     |
 | `migrate`        | Apply pending migrations through `DATABASE_URL_UNPOOLED`  |
@@ -153,21 +153,9 @@ Repeat step 2 after every change to the contract. Commit the `migrations` folder
 
 ## 📦 Releases
 
-Merging a pull request from `development` into `main` makes a release.
+Merging a pull request from `development` into `main` makes a release. The [release workflow](.github/workflows/release.yml) picks the next version from the [conventional commits](https://www.conventionalcommits.org/) since the last release, then adds the tag and a [GitHub release](https://github.com/MrSaikatS/humspace/releases) with the changelog.
 
-1. On `development`, write the next version and its changelog. This needs Node.js 24.15 or newer on the 24 line, or 26 and newer.
-
-   ```bash
-   bun run release --dry-run
-   bun run release
-   ```
-
-   [release-it](https://github.com/release-it/release-it) picks the version from the [conventional commits](https://www.conventionalcommits.org/) since the last release, updates `package.json` and `CHANGELOG.md`, then commits and pushes without asking.
-
-2. Open a pull request from `development` to `main`.
-3. Merge it with a merge commit. The [release workflow](.github/workflows/release.yml) then adds the tag and the GitHub release. Without a new version, it does nothing.
-
-Nobody can push to `main` directly. Nothing is published to npm.
+Use a merge commit. Nobody can push to `main` directly, and the workflow never commits to a branch, so the version in `package.json` stays the same. Nothing is published to npm.
 
 | Commit                                                                                          | Version change                            |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -175,9 +163,9 @@ Nobody can push to `main` directly. Nothing is published to npm.
 | `improve`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `style`, `chore`, `revert` | `0.1.0` to `0.1.1`                        |
 | Any type with `!`, or a `BREAKING CHANGE` footer                                                | `0.1.0` to `0.2.0`, or `1.1.0` to `2.0.0` |
 
-Every type in this table gets its own section in the changelog. Only the release commit itself is left out. A commit with any other type is not listed, so add new types to `.release-it.ts` first.
+Every type in this table gets its own section in the changelog. A commit with any other type is not listed, so add new types to `.release-it.ts` first.
 
-Version `1.0.0` is never released by accident. Run `bun run release major` when it is time.
+Version `1.0.0` is never released by accident. Add the `major` label to the pull request when it is time.
 
 ## 📁 Project Structure
 
