@@ -16,7 +16,7 @@ const RedirectWhenLoggedIn = async () => {
 
 const LoginPage = () => {
   return (
-    <main className="flex flex-1 flex-col overflow-x-clip pt-11 pb-24 md:justify-center md:pt-16">
+    <main className="isolate flex flex-1 flex-col overflow-clip md:flex-row">
       <Suspense fallback={null}>
         <RedirectWhenLoggedIn />
       </Suspense>
