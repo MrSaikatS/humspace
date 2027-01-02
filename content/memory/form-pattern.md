@@ -22,7 +22,7 @@ Every form uses a Zod schema, React Hook Form, and the shadcn `Field` components
    export type ContactValues = z.infer<typeof contactSchema>;
    ```
 
-2. Build the form in a Client Component. Validate with `mode: "all"`, wrap each field in a `Controller`, and add `noValidate` so that Zod shows the errors instead of the browser. Disable the button and show a spinner while the form submits:
+2. Build the form in a Client Component. Validate with `mode: "all"`, wrap each field in a `Controller`, and add `noValidate` so that Zod shows the errors instead of the browser. Add `method="post"`, because a form that is sent before the page is ready would otherwise put its values, even a password, in the address bar. Disable the button and show a spinner while the form submits:
 
    ```tsx
    "use client";
@@ -52,6 +52,7 @@ Every form uses a Zod schema, React Hook Form, and the shadcn `Field` components
 
      return (
        <form
+         method="post"
          onSubmit={handleSubmit(onSubmit)}
          noValidate>
          <Controller
@@ -78,8 +79,11 @@ Every form uses a Zod schema, React Hook Form, and the shadcn `Field` components
            type="submit"
            disabled={isSubmitting}>
            {isSubmitting ?
-             <Loader2Icon className="animate-spin" />
-           : <SendIcon />}
+             <Loader2Icon
+               data-icon="inline-start"
+               className="animate-spin"
+             />
+           : <SendIcon data-icon="inline-start" />}
            Send
          </Button>
        </form>

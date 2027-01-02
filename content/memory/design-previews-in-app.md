@@ -14,6 +14,7 @@ Show a design idea as a preview route under the route it belongs to, such as `/l
 2. When there are several designs, put them all on that one route with a small switcher, so the owner can compare them.
 3. Make the designs work, with fake data or a fake delay where needed, because the owner judges a design by using it. See [[animation-feel]].
 4. Call `notFound()` in production, so that the route is only visible during development.
-5. Leave the real page unchanged until the owner picks a design and says to move it. Then delete the preview route and its components.
+5. For a design that belongs to the whole app, such as the Header or the text sizes, use a route under `/preview`. Those routes open without a login, through an exception in `src/proxy.ts`, so never show real data there.
+6. Leave the real page unchanged until the owner picks a design and says to move it. Then delete the preview route and its components.
 
-The preview at `/preview` belongs to the home page, and shows sample screens. Its "Songs" screen is an older idea for the song list and the player, with made-up songs. On 2027-01-02 the owner asked to keep that screen for later. Delete it when the real song list is built. None of the sample screens is an approved design.
+The preview at `/preview` belongs to the home page, and shows sample screens. Its "Songs" screen is an older idea for the song list and the player, with made-up songs. On 2027-01-02 the owner asked to keep that screen for later. Delete it when the real song list is built. The sample screens use the settled parts of [[design-system]], but none of them is an approved design.
