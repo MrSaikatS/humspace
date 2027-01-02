@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import HideOnLogin from "./HideOnLogin";
+import HideAppLines from "./HideAppLines";
 
 // Many small steps make the light fade out softly, without a visible edge.
 const FADE = [
@@ -45,7 +45,7 @@ const lines = (
     preserveAspectRatio="xMidYMid slice"
     fill="none"
     strokeWidth="1.5"
-    className="absolute inset-0 size-full stroke-[#8F5A00] opacity-12 dark:stroke-[#FFB638]">
+    className="absolute inset-0 size-full stroke-primary opacity-12">
     <path d={WAVES} />
   </svg>
 );
@@ -62,10 +62,10 @@ const AppBackground = () => {
         style={{ backgroundImage: LIGHTS }}
       />
 
-      {/* The login page draws its own lines, which start at the logo. Pages with
-          a dynamic address show the fallback until the address is known. */}
+      {/* Some pages draw their own lines. Pages with a dynamic address show the
+          fallback until the address is known. */}
       <Suspense fallback={lines}>
-        <HideOnLogin>{lines}</HideOnLogin>
+        <HideAppLines>{lines}</HideAppLines>
       </Suspense>
     </div>
   );

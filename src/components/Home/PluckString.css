@@ -1,0 +1,6 @@
+/* Uncovers the string from left to right when the page opens. */
+@keyframes string-uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
