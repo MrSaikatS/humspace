@@ -28,7 +28,7 @@ const Switcher = ({ value, onChange }: SwitcherProps) => {
       role="group"
       aria-label="Screen"
       className="flex flex-wrap items-center gap-1">
-      <span className="mr-1 text-sm text-muted-foreground">Screen</span>
+      <span className="mr-1 type-small text-muted-foreground">Screen</span>
       {VIEWS.map((view) => {
         const Icon = ICONS[view];
         return (

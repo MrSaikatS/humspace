@@ -117,12 +117,61 @@
   --sidebar-ring: #ffb638;
 }
 
+/* The text sizes of the app, one for each kind of text. Those with a clamp grow
+   from a phone of 360 pixels to a desktop of 1280. They are not named `text-*`,
+   because `cn` would take them for colors and drop them. */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.7174rem + 3.4783vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+@utility type-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+@utility type-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+@utility type-section {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+}
+
+@utility type-lead {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@utility type-body {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@utility type-small {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background type-body text-foreground;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

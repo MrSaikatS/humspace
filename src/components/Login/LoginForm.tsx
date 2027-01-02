@@ -17,7 +17,7 @@ import { Controller, useForm } from "react-hook-form";
 // background replace it. A large inner shadow covers it with the field's color.
 // That color is solid, so that the lines do not run through the text.
 const inputClass =
-  "h-12 bg-(--field) px-3.5 md:text-base dark:bg-(--field) [--field:var(--background)] md:[--field:var(--card)] dark:[--field:color-mix(in_srgb,white_4.5%,var(--background))] md:dark:[--field:var(--background)] autofill:border-foreground/40 autofill:caret-foreground autofill:inset-shadow-[0_0_0_100vmax_var(--field)] autofill:[-webkit-text-fill-color:var(--foreground)]";
+  "h-12 bg-(--field) px-3.5 dark:bg-(--field) [--field:var(--background)] md:[--field:var(--card)] dark:[--field:color-mix(in_srgb,white_4.5%,var(--background))] md:dark:[--field:var(--background)] autofill:border-foreground/40 autofill:caret-foreground autofill:inset-shadow-[0_0_0_100vmax_var(--field)] autofill:[-webkit-text-fill-color:var(--foreground)]";
 
 // A glass card that lets the lines show through. White glass cannot be seen on a
 // white page, so light mode has a trace of gold and a deeper shadow instead.
@@ -110,7 +110,7 @@ const LoginForm = () => {
             "mx-auto w-full max-w-108 px-6 pt-6 pb-24 md:my-auto md:max-w-116",
             cardClass,
           )}>
-          <h1 className="mb-7 font-heading text-2xl leading-tight font-semibold tracking-tight md:text-3xl">
+          <h1 className="mb-7 type-title">
             Log in to Humspace
           </h1>
 

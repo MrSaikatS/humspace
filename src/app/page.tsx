@@ -32,7 +32,7 @@ const Home = () => {
   return (
     <main className="flex flex-1 flex-col justify-center overflow-x-clip py-10">
       <div className="mx-auto w-full max-w-7xl px-6">
-        <h1 className="max-w-4xl font-heading text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-7xl lg:text-8xl">
+        <h1 className="max-w-4xl type-display text-balance">
           Your music, humming along.
         </h1>
       </div>
@@ -40,7 +40,7 @@ const Home = () => {
       <PluckString />
 
       <div className="mx-auto flex w-full max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-center">
-        <p className="max-w-xl text-lg text-balance text-muted-foreground sm:text-xl">
+        <p className="max-w-xl type-lead text-balance text-muted-foreground">
           A private music web app for your own collection. Upload, organize, and
           listen from any browser.
         </p>

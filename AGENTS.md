@@ -139,4 +139,5 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [light-checks](content/memory/light-checks.md): run only the checks that a change needs, and no production build or full check for small changes or before a commit
 - [button-icons](content/memory/button-icons.md): every button has a Lucide icon that fits what it does, and how to place it
 - [button-sizes](content/memory/button-sizes.md): every button gets its height, padding, and corners from the sizes in `button.tsx`, never from classes of its own
+- [text-sizes](content/memory/text-sizes.md): the seven text sizes, what each one is for, and why they are not named `text-*`
 - [player-plan](content/memory/player-plan.md): the player is planned with a plain audio element and no player library, and which parts of that plan the owner has confirmed

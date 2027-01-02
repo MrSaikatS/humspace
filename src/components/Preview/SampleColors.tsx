@@ -34,23 +34,21 @@ const SURFACES = [
 const SampleColors = () => {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-8">
-      <h1 className="font-heading text-3xl font-semibold tracking-tight">
-        Colors
-      </h1>
+      <h1 className="type-title">Colors</h1>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SURFACES.map(({ name, use, className }) => (
           <li
             key={name}
             className={`flex h-36 flex-col justify-end rounded-xl border p-4 ${className}`}>
-            <p className="font-heading text-lg font-semibold">{name}</p>
-            <p className="text-sm">{use}</p>
+            <p className="type-section">{name}</p>
+            <p className="type-small">{use}</p>
           </li>
         ))}
       </ul>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Text</h2>
+        <h2 className="type-section">Text</h2>
         <p>Main text, such as the title of a song.</p>
         <p className="text-muted-foreground">
           Quiet text, such as the artist and the length.
@@ -60,7 +58,7 @@ const SampleColors = () => {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl font-semibold">Buttons</h2>
+        <h2 className="type-section">Buttons</h2>
         <p className="text-muted-foreground">
           A screen gets only one main button. The others stay quiet.
         </p>
