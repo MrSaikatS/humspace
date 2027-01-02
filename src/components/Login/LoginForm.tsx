@@ -101,6 +101,9 @@ const LoginForm = () => {
 
       <div className="flex min-w-0 flex-1 flex-col md:px-6 md:py-9">
         <form
+          // Without this, a click before the page is ready would put the
+          // password in the address bar.
+          method="post"
           onSubmit={handleSubmit(onSubmit)}
           noValidate
           className={cn(
