@@ -1,14 +1,13 @@
 import { serverEnv } from "@/lib/env/serverEnv";
-import sqlite from "@prisma/orm-sqlite/runtime";
-import { contractFromJson } from "@prisma/orm-sqlite/static";
+import postgres from "@prisma/orm-postgres/runtime";
+import { contractFromJson } from "@prisma/orm-postgres/static";
 import "server-only";
 import type { Contract } from "./contract";
 import contractJson from "./contract.json" with { type: "json" };
 
-// SQLite queries finish fast enough for Next.js to run them during the build
-// and save the result in the page. For data that has to be read at request
-// time, call `await connection()` from "next/server" before the query.
-export const db = sqlite({
+// For data that has to be read at request time, call `await connection()` from
+// "next/server" before the query. Otherwise Next.js may run it during the build.
+export const db = postgres({
   contract: contractFromJson<Contract>(contractJson),
-  path: serverEnv.DATABASE_URL,
+  url: serverEnv.DATABASE_URL,
 });

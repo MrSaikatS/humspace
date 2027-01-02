@@ -1,6 +1,7 @@
 import { buttonVariants } from "@/components/shadcnui/button";
 import ToastButton from "@/components/ToastButton";
 
+// Anyone can open this page, so it must not show anything private.
 const Home = () => {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
