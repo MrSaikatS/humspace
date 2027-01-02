@@ -63,23 +63,19 @@ const whatBump = (commits: BumpCommit[]) => {
   return null;
 };
 
+// This only writes the version and the changelog on development. The workflow in
+// `.github/workflows/release.yml` adds the tag and the GitHub release after the
+// pull request to main is merged.
 const config: Config = {
   git: {
-    requireBranch: "main",
+    requireBranch: "development",
     requireCommits: true,
     commitMessage: "chore(release): v${version}",
+    tag: false,
     tagName: "v${version}",
-    tagAnnotation: "v${version}",
   },
   npm: {
     publish: false,
-  },
-  github: {
-    release: true,
-    releaseName: "v${version}",
-  },
-  hooks: {
-    "after:init": "bun run check",
   },
   plugins: {
     "@release-it/conventional-changelog": {

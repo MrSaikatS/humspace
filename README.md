@@ -144,7 +144,7 @@ Repeat step 2 after every change to the contract. Commit the `migrations` folder
 | `start`          | Run the production build                                  |
 | `check`          | Run `typecheck`, `lint`, and `format:check`               |
 | `format`         | Format all files with Prettier                            |
-| `release`        | Bump the version, update the changelog, tag, and publish  |
+| `release`        | Write the next version and its changelog, then push       |
 | `contract:emit`  | Regenerate the types after changing the contract          |
 | `migration:plan` | Write a migration for the change, named with `--name`     |
 | `migrate`        | Apply pending migrations through `DATABASE_URL_UNPOOLED`  |
@@ -153,16 +153,21 @@ Repeat step 2 after every change to the contract. Commit the `migrations` folder
 
 ## 📦 Releases
 
-[release-it](https://github.com/release-it/release-it) makes releases from the `main` branch. It needs Node.js 24.15 or newer on the 24 line, or 26 and newer.
+Merging a pull request from `development` into `main` makes a release.
 
-```bash
-git switch main
-git pull
-bun run release --dry-run
-bun run release
-```
+1. On `development`, write the next version and its changelog. This needs Node.js 24.15 or newer on the 24 line, or 26 and newer.
 
-It runs `check`, picks the next version from the [conventional commits](https://www.conventionalcommits.org/) since the last release, and updates `package.json` and `CHANGELOG.md`. Then it asks before it commits, tags, pushes, and creates the GitHub release. Nothing is published to npm.
+   ```bash
+   bun run release --dry-run
+   bun run release
+   ```
+
+   [release-it](https://github.com/release-it/release-it) picks the version from the [conventional commits](https://www.conventionalcommits.org/) since the last release, updates `package.json` and `CHANGELOG.md`, then commits and pushes without asking.
+
+2. Open a pull request from `development` to `main`.
+3. Merge it with a merge commit. The [release workflow](.github/workflows/release.yml) then adds the tag and the GitHub release. Without a new version, it does nothing.
+
+Nobody can push to `main` directly. Nothing is published to npm.
 
 | Commit                                                                                          | Version change                            |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -173,8 +178,6 @@ It runs `check`, picks the next version from the [conventional commits](https://
 Every type in this table gets its own section in the changelog. Only the release commit itself is left out. A commit with any other type is not listed, so add new types to `.release-it.ts` first.
 
 Version `1.0.0` is never released by accident. Run `bun run release major` when it is time.
-
-Without a `GITHUB_TOKEN` environment variable, the GitHub release form opens in the browser with everything filled in. Afterwards, merge `main` back into `development` so that both have the new version.
 
 ## 📁 Project Structure
 

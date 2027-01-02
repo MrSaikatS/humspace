@@ -62,8 +62,18 @@ Write every commit message as `type: subject` or `type(scope): subject`, using o
 
 - When a commit fits more than one type, use the one that describes its main change.
 - Mark a breaking change with `!`, such as `feat!: subject`.
-- Only release-it writes `chore(release)` commits.
+- Only release-it writes `chore(release)` commits. The release workflow looks for them.
 - The same types are set in `.release-it.ts`. Change both together.
+
+## Branches and releases
+
+Work happens on `development`. It reaches `main` only through a pull request, and merging that pull request makes a release.
+
+- Never merge one branch into another locally, and never push to `main`. GitHub blocks it, so do not look for a way around it.
+- When the user asks for a release, run `bun run release` on `development`, open a pull request to `main`, and give the user the link. Say in it what changed and what is unfinished or not tested.
+- Merge the pull request only when the user says so. `.github/workflows/release.yml` then adds the tag and the GitHub release.
+- If more commits are needed after `bun run release`, add them to the same pull request and tell the user that the changelog lists them under the next version.
+- Do not add linting or other checks to the release.
 
 ## Project memory
 
@@ -122,3 +132,4 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [app-background](content/memory/app-background.md): every page has a still background of faint gold light in two corners and gold wave lines
 - [public-home-page](content/memory/public-home-page.md): the home page is open to everyone, while every other page except login needs a login
 - [no-designer](content/memory/no-designer.md): the project has no UI/UX designer, so the agent proposes the design
+- [release-on-merge](content/memory/release-on-merge.md): why a release comes from merging a pull request, and why it runs no checks
