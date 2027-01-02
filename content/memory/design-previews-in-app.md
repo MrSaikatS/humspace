@@ -16,4 +16,4 @@ Show a design idea as a preview route under the route it belongs to, such as `/l
 4. Call `notFound()` in production, so that the route is only visible during development.
 5. Leave the real page unchanged until the owner picks a design and says to move it. Then delete the preview route and its components.
 
-The preview at `/preview` shows the proposed [[theme-colors]] on sample screens. Its "Songs" screen is an older idea for the song list and the player, with made-up songs. On 2027-01-02 the owner asked to keep that screen for later. Delete it when the real song list is built. None of the sample screens is an approved design.
+The preview at `/preview` belongs to the home page, and shows sample screens. Its "Songs" screen is an older idea for the song list and the player, with made-up songs. On 2027-01-02 the owner asked to keep that screen for later. Delete it when the real song list is built. None of the sample screens is an approved design.

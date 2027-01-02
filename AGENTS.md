@@ -129,9 +129,11 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [design-previews-in-app](content/memory/design-previews-in-app.md): build design previews of any page as a `preview` route under that page's route, never as a separate HTML file
 - [login-account](content/memory/login-account.md): the only account is created, and its password reset, with `bun run seed`, and what to check about login tries on Render
 - [app-background](content/memory/app-background.md): every page has a still background of faint gold light in two corners and gold wave lines
-- [public-home-page](content/memory/public-home-page.md): the home page is open to everyone, while every other page except login needs a login
+- [public-home-page](content/memory/public-home-page.md): the home page is open to everyone and uses the "String" design, while the music pages and `/admin` each need a login
 - [no-designer](content/memory/no-designer.md): the project has no UI/UX designer, so the agent proposes the design
 - [release-on-merge](content/memory/release-on-merge.md): why a release comes from merging a pull request, and why it runs no checks
 - [admin-routes](content/memory/admin-routes.md): the app is managed under a protected `/admin` route with more routes inside it, and it needs no role system
 - [header-glass](content/memory/header-glass.md): the Header should be fully see-through at the top of a page and turn into glass on scroll
 - [design-system](content/memory/design-system.md): a design system comes before any new screen, which parts it has, and the order to settle them
+- [light-checks](content/memory/light-checks.md): run only the checks that a change needs, and no production build or full check for small changes or before a commit
+- [player-plan](content/memory/player-plan.md): the player is planned with a plain audio element and no player library, and which parts of that plan the owner has confirmed

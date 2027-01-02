@@ -10,7 +10,7 @@ Humspace needs a full design system before more screens are built, not only a co
 
 **How to apply:** The agent proposed this order, because each part depends on the ones before it. Settle one part at a time with the owner:
 
-1. **Colors:** the direction is set, and the values wait for a preview. See [[theme-colors]].
+1. **Colors:** settled. See [[theme-colors]].
 2. **Fonts:** Nunito Sans for text and Noto Sans for headings are in the code, but there is no rule for sizes yet.
 3. **Spacing, corners, and surfaces:** not settled. The agent suggested keeping the current `--radius`. Surfaces means when to use the page, a card, a popup, or glass. The only glass discussed so far is in [[header-glass]].
 4. **Components:** how buttons, inputs, song rows, the player, and admin tables look in each state. Not settled.
