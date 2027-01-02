@@ -1,7 +1,31 @@
 import PluckString from "@/components/Home/PluckString";
 import { buttonVariants } from "@/components/shadcnui/button";
+import { getOptionalSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
+import { FolderGit2Icon, LogInIcon } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+
+const loginClass = cn(buttonVariants({ size: "xl" }));
+
+const loginContent = (
+  <>
+    <LogInIcon data-icon="inline-start" />
+    Log in
+  </>
+);
+
+const LoginLink = async () => {
+  if (await getOptionalSession()) return null;
+
+  return (
+    <Link
+      href="/login"
+      className={loginClass}>
+      {loginContent}
+    </Link>
+  );
+};
 
 // Anyone can open this page, so it must not show anything private.
 const Home = () => {
@@ -22,20 +46,24 @@ const Home = () => {
         </p>
 
         <div className="flex shrink-0 flex-wrap items-center gap-3 md:flex-row-reverse">
-          <Link
-            href="/login"
-            className={cn(
-              buttonVariants(),
-              "h-12 px-8 text-base font-semibold",
-            )}>
-            Log in
-          </Link>
+          {/* Keeps the place of the button, so that nothing moves. */}
+          <Suspense
+            fallback={
+              <span
+                aria-hidden
+                className={cn(loginClass, "invisible")}>
+                {loginContent}
+              </span>
+            }>
+            <LoginLink />
+          </Suspense>
           <a
             href="https://github.com/MrSaikatS/humspace"
             className={cn(
-              buttonVariants({ variant: "ghost" }),
-              "h-12 px-5 text-base text-muted-foreground",
+              buttonVariants({ variant: "ghost", size: "xl" }),
+              "text-muted-foreground",
             )}>
+            <FolderGit2Icon data-icon="inline-start" />
             View on GitHub
           </a>
         </div>
