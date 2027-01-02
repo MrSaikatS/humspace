@@ -103,7 +103,7 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [audio-delivery](content/memory/audio-delivery.md): audio goes directly between the browser and a private Neon bucket through presigned URLs
 - [render-free-hosting](content/memory/render-free-hosting.md): the app runs as one free Render web service that sleeps and loses its disk
 - [better-auth-with-prisma-8](content/memory/better-auth-with-prisma-8.md): use Prisma's own Better Auth adapter and keep Better Auth below 1.8
-- [accent-color](content/memory/accent-color.md): the accent is gold, set through the primary token and used only on a few player elements
+- [accent-color](content/memory/accent-color.md): the accent is gold, set through the primary token and used only on a few player elements, the logo, and the app background
 - [cover-colors](content/memory/cover-colors.md): Color Thief extracts cover colors at upload, and they tint only the full-screen player
 - [layout-priorities](content/memory/layout-priorities.md): design for desktop browsers and dark mode first, while supporting phones and light mode
 - [public-repository](content/memory/public-repository.md): the repository is public, so it must never contain secrets, music, or covers
@@ -114,8 +114,11 @@ Keep this section last in the file. Format: `- [name](content/memory/name.md): w
 - [version-one-by-hand](content/memory/version-one-by-hand.md): 1.0.0 is released only on purpose, so a breaking change before it bumps the minor version
 - [personal-rules-by-email](content/memory/personal-rules-by-email.md): why personal rules are committed in `content/memory` and matched by git email
 - [writing-memories](content/memory/writing-memories.md): the steps and file format for adding, changing, or deleting a memory or a person's file
-- [login-page-design](content/memory/login-page-design.md): the current login page design, the redesign in progress, and why there is no gold button, sign-up link, or password reset link
+- [login-page-design](content/memory/login-page-design.md): the login page uses the "Waves" design, how its form behaves, and why there is no gold button, sign-up link, or password reset link
 - [no-route-groups](content/memory/no-route-groups.md): do not use Next.js route groups, put routes directly in `src/app`
 - [animation-feel](content/memory/animation-feel.md): the owner wants an app-wide animation feel, with the style and the Motion library still undecided
 - [design-previews-in-app](content/memory/design-previews-in-app.md): build design previews of any page as a `preview` route under that page's route, never as a separate HTML file
 - [login-account](content/memory/login-account.md): the only account is created, and its password reset, with `bun run seed`, and what to check about login tries on Render
+- [app-background](content/memory/app-background.md): every page has a still background of faint gold light in two corners and gold wave lines
+- [public-home-page](content/memory/public-home-page.md): the home page is open to everyone, while every other page except login needs a login
+- [no-designer](content/memory/no-designer.md): the project has no UI/UX designer, so the agent proposes the design

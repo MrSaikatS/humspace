@@ -1,22 +1,19 @@
 ---
 name: login-page-design
-description: The current login page design, the redesign in progress, and why there is no gold button, sign-up link, or password reset link
+description: The login page uses the "Waves" design, how its form behaves, and why there is no gold button, sign-up link, or password reset link
 type: project
 ---
 
-The login page shows the logo with a line running out of both sides of the ring, and the line hums while login is in progress. Approved by the owner on 2027-01-02. Later that day they asked for the app Header on this page too.
+The login page has the logo beside the form, or above it on a phone, and one set of gold lines that starts at the logo and spreads over the whole page. The owner chose the first version, called "Waves", over two others, and approved this one on 2027-01-02. The app Header is on this page too, also at their request.
 
-**Why:** The line continues the wave in the logo, which stands for humming. The button is black or white instead of gold, because gold is kept for a few player elements. There is no sign-up link, because public sign-up is closed. There is no password reset link, because a new password is set with the script in [[login-account]].
+**Why:** The lines continue the wave in the logo, which stands for humming. The lines of [[app-background]] are hidden here, because the owner saw that two sets of lines clashed. There is no light behind the logo, because the owner asked to remove it. The button is black or white instead of gold, because gold is kept for a few player elements. There is no sign-up link, because public sign-up is closed. There is no password reset link, because a new password is set with the script in [[login-account]].
 
-**How to apply:** Keep the line still at all other times, and do not move it for people who prefer reduced motion. Keep the button neutral when `--primary` becomes gold. See [[accent-color]], [[brand-logo]], and [[better-auth-with-prisma-8]].
+**How to apply:** The lines hum while login is in progress and move a little with each key press. Keep them still at all other times, keep the lines behind the form still on desktop, and do not move them for people who prefer reduced motion. Redraw only the part that moves, because redrawing all of it dropped frames on large screens. Keep the button neutral when `--primary` becomes gold. See [[accent-color]] and [[brand-logo]].
 
-## Redesign in progress
+These parts of the form came with the design and differ from [[form-pattern]]. The owner has not been asked whether other forms should follow them:
 
-Later on 2027-01-02, the owner asked to redo the whole look, the form behavior, the Header, and the phone layout of this page. Three designs were built at `/login/preview`, as described in [[design-previews-in-app]]. The owner said that they like "Waves", which has a panel of moving lines beside the form, or above it on a phone. They have not yet said to move it into the real page, so ask first.
+- An error appears after the user leaves a field, through `mode: "onTouched"`, not while they are still typing.
+- Each field keeps space for its error, so that the page does not move when one appears.
+- The button has no spinner, because the lines already show that login is in progress.
 
-The agent suggested these changes, and the owner has not agreed to them yet:
-
-- Show an error after the user leaves a field, not while they are still typing. The preview uses `mode: "onTouched"` for this, which differs from [[form-pattern]], so change that memory too if it is approved.
-- Keep space for error messages, so that the page does not move when one appears.
-- Remove the spinner from the button, because the waves already show that login is in progress.
-- Hide the Home link in the Header on this page only.
+The form is cleared when the user leaves the page. Next.js keeps the page in memory, so the password would otherwise still be there after logging out.
