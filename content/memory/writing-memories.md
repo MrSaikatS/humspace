@@ -16,8 +16,9 @@ Every memory follows the same steps and the same file format.
 2. Create `content/memory/<name>.md` with a short kebab-case name and exactly one fact in it.
 3. Say why it is true and how to apply it, so that an agent can handle cases the memory does not mention. If you do not know why, say so instead of inventing a reason.
 4. Write real dates such as `2026-12-29`, never "today" or "last week".
-5. Link related memories with `[[name]]`.
-6. Add one line to the index at the end of `AGENTS.md`. Keep details in the memory file, because the index is loaded in every session.
+5. Keep each fact in only one memory. When another memory needs it, link to it with `[[name]]` instead of repeating it, even in part. The owner asked for this on 2027-01-02.
+6. When a decision replaces an older one, search every memory for the old one, and update or remove it everywhere.
+7. Add one line to the index at the end of `AGENTS.md`. Keep details in the memory file, because the index is loaded in every session.
 
 When a memory turns out to be wrong or no longer matters, delete the file, its index line, and any links to it.
 

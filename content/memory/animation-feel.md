@@ -15,7 +15,7 @@ The styles offered were:
 - **Humming wave**, which the agent recommended: soft, calm movement that extends the wave in [[brand-logo]] and [[login-page-design]]. The wave moves while music plays and settles into a line when it pauses.
 - **Fast and minimal**: short animations that are barely noticed.
 - **Bouncy and playful**: springy movement.
-- **Old audio machine**: heavy, mechanical movement like knobs and needles, which fits the idea behind [[accent-color]].
+- **Old audio machine**: heavy, mechanical movement like knobs and needles, which fits the idea behind [[theme-colors]].
 
 The agent also suggested the following, and the owner has not agreed to it yet:
 

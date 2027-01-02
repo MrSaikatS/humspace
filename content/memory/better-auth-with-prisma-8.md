@@ -4,7 +4,7 @@ description: Use Prisma's own Better Auth adapter and keep Better Auth below 1.8
 type: project
 ---
 
-Login uses Better Auth with `@prisma/orm-better-auth`, the adapter published by Prisma. There is one account and public sign-up is closed. Decided on 2027-01-01.
+Login uses Better Auth with `@prisma/orm-better-auth`, the adapter published by Prisma. Decided on 2027-01-01.
 
 **Why:** On that date, Better Auth's own Prisma adapter did not support Prisma 8. Version 8.0.1 of Prisma's adapter accepted `@better-auth/core` from 1.7.22 up to, but not including, 1.8.0.
 
