@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Theme preview",
+  title: "Preview",
 };
 
-// Shows the proposed gold theme on sample screens during development. It is not
-// part of the app.
+// Shows sample screens during development. It is not part of
+// the app.
 const ThemePreviewPage = () => {
   if (process.env.NODE_ENV === "production") notFound();
 

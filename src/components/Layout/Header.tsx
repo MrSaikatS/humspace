@@ -19,7 +19,7 @@ const Header = () => {
           className="flex items-center gap-2.5 font-heading text-xl font-semibold">
           <span
             aria-hidden
-            className="size-8 bg-[#8F5A00] mask-[url(/logo/logo-mark.svg)] mask-contain dark:bg-[#FFB638]"
+            className="size-8 bg-primary mask-[url(/logo/logo-mark.svg)] mask-contain"
           />
           Humspace
         </Link>

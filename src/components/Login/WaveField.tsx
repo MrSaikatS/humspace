@@ -85,26 +85,25 @@ const WaveField = (props: HumProps) => {
           gradientUnits="userSpaceOnUse"
           cx="0"
           cy="0"
-          r="520"
-          className="[--line:#8F5A00] dark:[--line:#FFB638]">
+          r="520">
           <stop
             offset="0.146"
-            stopColor="var(--line)"
+            stopColor="var(--primary)"
             stopOpacity="0"
           />
           <stop
             offset="0.19"
-            stopColor="var(--line)"
+            stopColor="var(--primary)"
             stopOpacity="0.75"
           />
           <stop
             offset="0.5"
-            stopColor="var(--line)"
+            stopColor="var(--primary)"
             stopOpacity="0.28"
           />
           <stop
             offset="1"
-            stopColor="var(--line)"
+            stopColor="var(--primary)"
             stopOpacity="0.12"
           />
         </radialGradient>
@@ -118,7 +117,7 @@ const WaveField = (props: HumProps) => {
         <path d={STILL_PATH} />
       </svg>
 
-      <div className="absolute top-1/2 left-1/2 size-20 -translate-1/2 bg-[#8F5A00] mask-[url(/logo/logo-mark.svg)] mask-contain md:size-28 dark:bg-[#FFB638]" />
+      <div className="absolute top-1/2 left-1/2 size-20 -translate-1/2 bg-primary mask-[url(/logo/logo-mark.svg)] mask-contain md:size-28" />
     </div>
   );
 };

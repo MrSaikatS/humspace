@@ -43,8 +43,6 @@ const MENU = [
 ];
 const FILTERS = ["All", "Remix", "Cover", "Mashup"];
 
-const gold = "text-[#8F5A00] dark:text-[#FFB638]";
-
 const Cover = () => {
   return (
     <span className="grid size-10 shrink-0 place-items-center rounded-md bg-foreground/8 text-muted-foreground">
@@ -101,7 +99,7 @@ const SampleSongs = () => {
                 key={name}
                 className={cn(
                   "rounded-full border px-3 py-1 text-sm text-muted-foreground",
-                  name === "All" && ["border-current font-semibold", gold],
+                  name === "All" && "border-current font-semibold text-primary",
                 )}>
                 {name}
               </span>
@@ -118,7 +116,7 @@ const SampleSongs = () => {
                   <p
                     className={cn(
                       "truncate font-medium",
-                      song === CURRENT && gold,
+                      song === CURRENT && "text-primary",
                     )}>
                     {song.title}
                   </p>
@@ -139,7 +137,7 @@ const SampleSongs = () => {
         aria-label="Sample player"
         className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/60 backdrop-blur-md">
         <div className="h-0.5 bg-foreground/10">
-          <div className="h-full w-2/5 bg-[#8F5A00] dark:bg-[#FFB638]" />
+          <div className="h-full w-2/5 bg-primary" />
         </div>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
           <Cover />
@@ -157,7 +155,7 @@ const SampleSongs = () => {
             size="icon"
             aria-label={isPlaying ? "Pause" : "Play"}
             onClick={() => setIsPlaying(!isPlaying)}
-            className="size-11 rounded-full bg-[#8F5A00] text-white hover:bg-[#8F5A00]/85 dark:bg-[#FFB638] dark:text-black dark:hover:bg-[#FFB638]/85">
+            className="size-11 rounded-full">
             {isPlaying ?
               <PauseIcon className="size-5 fill-current" />
             : <PlayIcon className="size-5 fill-current" />}

@@ -187,7 +187,7 @@ const LoginForm = () => {
           type="submit"
           disabled={isSubmitting}
           focusableWhenDisabled
-          className="mt-1 h-12 w-full bg-foreground text-base font-semibold text-background hover:bg-foreground/85">
+          className="mt-1 h-12 w-full text-base font-semibold">
           {getButtonText()}
         </Button>
       </form>
