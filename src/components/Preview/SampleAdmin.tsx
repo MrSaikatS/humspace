@@ -11,7 +11,13 @@ import { Input } from "@/components/shadcnui/input";
 import { toast } from "@/components/shadcnui/toast";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PencilIcon, Trash2Icon, UploadIcon } from "lucide-react";
+import {
+  PencilIcon,
+  SaveIcon,
+  Trash2Icon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
@@ -117,11 +123,13 @@ const EditSong = ({ song, onSave, onCancel }: EditSongProps) => {
           <Button
             variant="ghost"
             onClick={onCancel}>
+            <XIcon data-icon="inline-start" />
             Cancel
           </Button>
           <Button
             type="submit"
             variant="secondary">
+            <SaveIcon data-icon="inline-start" />
             Save
           </Button>
         </div>

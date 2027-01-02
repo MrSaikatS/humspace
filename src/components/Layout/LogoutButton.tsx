@@ -3,6 +3,7 @@
 import { Button } from "@/components/shadcnui/button";
 import { toast } from "@/components/shadcnui/toast";
 import { authClient } from "@/lib/authClient";
+import { LogOutIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -35,6 +36,7 @@ const LogoutButton = () => {
       variant="outline"
       disabled={isLoggingOut}
       onClick={logOut}>
+      <LogOutIcon data-icon="inline-start" />
       {isLoggingOut ? "Logging out…" : "Log out"}
     </Button>
   );

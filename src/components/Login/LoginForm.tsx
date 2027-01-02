@@ -8,7 +8,7 @@ import { authClient } from "@/lib/authClient";
 import { cn } from "@/lib/utils";
 import { loginSchema, type LoginValues } from "@/lib/zodSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EyeIcon, EyeOffIcon } from "lucide-react";
+import { EyeIcon, EyeOffIcon, LogInIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -195,9 +195,11 @@ const LoginForm = () => {
 
           <Button
             type="submit"
+            size="xl"
             disabled={isSubmitting}
             focusableWhenDisabled
-            className="mt-1 h-12 w-full text-base font-semibold">
+            className="mt-1 w-full">
+            <LogInIcon data-icon="inline-start" />
             {getButtonText()}
           </Button>
         </form>

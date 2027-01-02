@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/shadcnui/button";
+import { ListMusicIcon, PaletteIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import SampleAdmin from "./SampleAdmin";
 import SampleColors from "./SampleColors";
@@ -8,49 +9,52 @@ import SampleSongs from "./SampleSongs";
 
 const VIEWS = ["Songs", "Admin", "Colors"] as const;
 
-type SwitcherProps<Option extends string> = {
-  label: string;
-  options: readonly Option[];
-  value: Option;
-  onChange: (option: Option) => void;
+const ICONS = {
+  Songs: ListMusicIcon,
+  Admin: SettingsIcon,
+  Colors: PaletteIcon,
 };
 
-const Switcher = <Option extends string>({
-  label,
-  options,
-  value,
-  onChange,
-}: SwitcherProps<Option>) => {
+type View = (typeof VIEWS)[number];
+
+type SwitcherProps = {
+  value: View;
+  onChange: (view: View) => void;
+};
+
+const Switcher = ({ value, onChange }: SwitcherProps) => {
   return (
     <div
       role="group"
-      aria-label={label}
+      aria-label="Screen"
       className="flex flex-wrap items-center gap-1">
-      <span className="mr-1 text-sm text-muted-foreground">{label}</span>
-      {options.map((option) => (
-        <Button
-          key={option}
-          size="sm"
-          variant={option === value ? "secondary" : "ghost"}
-          aria-pressed={option === value}
-          onClick={() => onChange(option)}>
-          {option}
-        </Button>
-      ))}
+      <span className="mr-1 text-sm text-muted-foreground">Screen</span>
+      {VIEWS.map((view) => {
+        const Icon = ICONS[view];
+        return (
+          <Button
+            key={view}
+            size="sm"
+            variant={view === value ? "secondary" : "ghost"}
+            aria-pressed={view === value}
+            onClick={() => onChange(view)}>
+            <Icon data-icon="inline-start" />
+            {view}
+          </Button>
+        );
+      })}
     </div>
   );
 };
 
 const ThemePreview = () => {
-  const [view, setView] = useState<(typeof VIEWS)[number]>("Songs");
+  const [view, setView] = useState<View>("Songs");
 
   return (
     <>
       <div className="border-b bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-2 px-6 py-2">
           <Switcher
-            label="Screen"
-            options={VIEWS}
             value={view}
             onChange={setView}
           />

@@ -1,5 +1,12 @@
 import { Button } from "@/components/shadcnui/button";
-import { Trash2Icon, UploadIcon } from "lucide-react";
+import {
+  BanIcon,
+  GhostIcon,
+  LayersIcon,
+  SquareIcon,
+  Trash2Icon,
+  UploadIcon,
+} from "lucide-react";
 
 const SURFACES = [
   {
@@ -65,16 +72,19 @@ const SampleColors = () => {
           <Button
             size="lg"
             variant="secondary">
+            <LayersIcon data-icon="inline-start" />
             Secondary
           </Button>
           <Button
             size="lg"
             variant="outline">
+            <SquareIcon data-icon="inline-start" />
             Outline
           </Button>
           <Button
             size="lg"
             variant="ghost">
+            <GhostIcon data-icon="inline-start" />
             Ghost
           </Button>
           <Button
@@ -86,6 +96,7 @@ const SampleColors = () => {
           <Button
             size="lg"
             disabled>
+            <BanIcon data-icon="inline-start" />
             Disabled
           </Button>
         </div>
