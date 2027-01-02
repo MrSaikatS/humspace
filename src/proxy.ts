@@ -12,6 +12,6 @@ export const proxy = (request: NextRequest) => {
 };
 
 export const config = {
-  // Everything except API routes, the login page, and files.
-  matcher: ["/((?!api/|login|_next/static|_next/image|.*\\.).*)"],
+  // Everything except the home page, API routes, the login page, and files.
+  matcher: ["/((?!$|api/|login|_next/static|_next/image|.*\\.).*)"],
 };

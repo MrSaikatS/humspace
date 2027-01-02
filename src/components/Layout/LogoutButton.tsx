@@ -3,16 +3,12 @@
 import { Button } from "@/components/shadcnui/button";
 import { toast } from "@/components/shadcnui/toast";
 import { authClient } from "@/lib/authClient";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const LogoutButton = () => {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const pathname = usePathname();
   const router = useRouter();
-
-  // Every other page needs a login, so only these have nothing to log out of.
-  if (pathname.startsWith("/login")) return null;
 
   const logOut = async () => {
     setIsLoggingOut(true);
