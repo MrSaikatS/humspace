@@ -18,6 +18,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Working rules
 
+- Work efficiently and thoughtfully, and use common sense. Do what the request needs and nothing extra. When it is clear what the user wants, do it instead of asking again or explaining why not. Before you change something, think about everything it affects. When you notice a problem in your own work, fix it before you show the work, instead of only reporting it.
 - Ask when a request is unclear, and before any destructive action. Use your question tool to ask, if you have one, instead of writing the question in your reply. Ask one question at a time, because an earlier answer can change what the next question should be. Project memory files are the exception, as described below.
 - Do not rely on what you remember from training when a tool or the docs can check it. Read the docs for the installed version of a library before you use it.
 - Run every subagent with the `delegate_task` tool from T3 Code, not with the subagent tool built into your harness. Use the built-in one only when `delegate_task` is not available. A delegated agent does not see the conversation, so put everything it needs in the task.
